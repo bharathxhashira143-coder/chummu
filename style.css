@@ -1,0 +1,111 @@
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff4f8b,#ff8fb3);
+  color:white;
+  text-align:center;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* animated hearts background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.2) 2px, transparent 3px);
+  animation: sparkle 8s linear infinite;
+}
+
+@keyframes sparkle{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-200px)}
+}
+
+.container{
+  padding:70px 20px;
+  max-width:900px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  animation: fadeDown 1s ease;
+}
+
+p{
+  font-size:1.2rem;
+  line-height:1.6;
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.card{
+  background:rgba(255,255,255,0.18);
+  padding:35px;
+  border-radius:25px;
+  margin:40px 0;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  backdrop-filter: blur(10px);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.9); opacity:0}
+  to{transform:scale(1); opacity:1}
+}
+
+button{
+  padding:16px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff3f7f;
+  cursor:pointer;
+  margin:10px;
+  transition:.3s ease;
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+button:hover{
+  transform:translateY(-5px) scale(1.08);
+  background:#ffe1ec;
+}
+
+/* YES / NO GAME */
+#no{
+  position:absolute;
+}
+
+/* final page glow */
+.final button{
+  font-size:22px;
+  padding:20px 50px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 rgba(255,255,255,.6)}
+  70%{box-shadow:0 0 40px rgba(255,255,255,.8)}
+  100%{box-shadow:0 0 0 rgba(255,255,255,.6)}
+}
+
+/* small screens */
+@media(max-width:600px){
+  h1{font-size:2.2rem}
+  p{font-size:1.05rem}
+}
